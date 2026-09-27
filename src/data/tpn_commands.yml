@@ -37,7 +37,7 @@ categories:
       doc: string
       optional: false
     - name: wager
-      doc: a number of charges, in form of a number with up to 3 decimal places. Alternatively, `*`/`all`/`allin`/`everything` for your current balance., optional
+      doc: a number of charges, in form of a number with up to 3 decimal places. Alternatively, `*`/`all`/`allin`/`everything` for your current balance, or `<n>%` (e.g. `50%` or `12.5%`) for a percentage of it., optional
       optional: true
     sender_gate: '5s'
   - name: get-bet
@@ -193,7 +193,7 @@ categories:
       doc: a user login
       optional: false
     - name: amount
-      doc: a number of charges, in form of a number with up to 3 decimal places. Alternatively, `*`/`all`/`allin`/`everything` for your current balance.
+      doc: a number of charges, in form of a number with up to 3 decimal places. Alternatively, `*`/`all`/`allin`/`everything` for your current balance, or `<n>%` (e.g. `50%` or `12.5%`) for a percentage of it.
       optional: false
     global_macro_exempt: true
     sender_gate: '3s'
@@ -208,7 +208,7 @@ categories:
       doc: a user login, defaults to you
       optional: true
     - name: amount
-      doc: a number of charges, in form of a number with up to 3 decimal places. Alternatively, `*`/`all`/`allin`/`everything` for your current balance.
+      doc: a number of charges, in form of a number with up to 3 decimal places. Alternatively, `*`/`all`/`allin`/`everything` for your current balance, or `<n>%` (e.g. `50%` or `12.5%`) for a percentage of it.
       optional: false
     permission: Caster
   - name: ping
@@ -702,6 +702,9 @@ categories:
   - name: volume
     doc: |
       Get or set the YouTube Music volume.
+
+      The volume that you set is for the current song only. When the song
+      changes, the global volume (see `set-global-volume~`) is used again.
     args:
     - name: volume
       doc: a number in range from 0 to 100, optional
@@ -709,12 +712,24 @@ categories:
     permission: Vip
     sender_gate: '3s'
     shortcode: v
+  - name: set-global-volume
+    doc: |
+      Set the global YouTube Music volume, which stays for all next songs.
+    args:
+    - name: volume
+      doc: a number in range from 0 to 100
+      optional: false
+    permission: Vip
+    sender_gate: '3s'
   - name: skip
     doc: |
       Skips the song that's currently playing on stream, if any.
+
+      Free if you requested the song that's currently playing.
     global_gate: '15s'
     cost: '1⚡︎'
     free_for: Vip
+    free_if: true
   - name: unskip
     doc: |
       A "back" button, undoes skips or otherwise goes back to the previous song.
@@ -821,6 +836,14 @@ categories:
       optional: true
     sender_gate: '3s'
     shortcode: lm
+  - name: followage
+    doc: |
+      Get how long a user (or you) has been following the channel.
+    args:
+    - name: chatter
+      doc: a user login, defaults to you
+      optional: true
+    sender_gate: '10s'
   - name: top
     doc: |
       Get a list of top-N chatters of all time, by number of sent messages.
